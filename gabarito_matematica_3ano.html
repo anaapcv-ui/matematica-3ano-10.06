@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabarito Comentado — Matemática 3º Ano 🔑</title>
+<style>
+  :root{--azul:#1e6fd9; --verde:#2eaf6b; --escuro:#2b3a55; --amarelo:#f7c948; --vermelho:#e05555;}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Verdana, Arial, sans-serif;
+    background:linear-gradient(160deg,#fff6e3,#e3f6e8); min-height:100vh; color:var(--escuro);
+  }
+  .topo{
+    background:linear-gradient(90deg,#9c6f00,#d9a514); color:#fff; text-align:center;
+    padding:18px 12px; border-bottom:6px solid #1c8a4e;
+  }
+  .topo h1{font-size:1.4em;}
+  .caixa{max-width:780px; margin:16px auto 60px; padding:0 12px;}
+  .cadeado{
+    background:#fff; border-radius:18px; padding:30px 22px; text-align:center;
+    box-shadow:0 4px 14px #0002; margin-top:20px;
+  }
+  .cadeado .icone{font-size:3em;}
+  .cadeado input{
+    margin-top:14px; padding:12px 16px; font-size:1.1em; border:2px solid #dbe3ef;
+    border-radius:12px; text-align:center; text-transform:uppercase; width:240px; max-width:90%;
+  }
+  .btn{
+    margin-top:14px; border:none; border-radius:24px; padding:12px 28px; font-size:1.05em;
+    font-weight:bold; cursor:pointer; background:#1c8a4e; color:#fff;
+  }
+  .btn:hover{transform:scale(1.04);}
+  .erroCod{color:var(--vermelho); margin-top:10px; display:none; font-weight:bold;}
+  .obs{color:#7a8499; font-size:.92em; margin-top:14px; line-height:1.6;}
+  #conteudoGab{display:none;}
+  table{
+    width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden;
+    box-shadow:0 3px 10px #0002; margin:16px 0;
+  }
+  th,td{padding:9px 6px; text-align:center; border-bottom:1px solid #eef1f7;}
+  th{background:#1c8a4e; color:#fff;}
+  tr:nth-child(even){background:#f4faf6;}
+  .q{
+    background:#fff; border-radius:14px; padding:16px 18px; margin:12px 0;
+    box-shadow:0 3px 9px #0001; border-left:6px solid var(--verde); line-height:1.65;
+  }
+  .q h3{color:#1c8a4e; margin-bottom:6px; font-size:1.05em;}
+  .resp{font-weight:bold; color:#19713f;}
+  .pq{margin-top:6px;}
+  .errosComuns{margin-top:6px; color:#8a4444; font-size:.97em;}
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <h1>🔑 Gabarito Comentado — Expedição dos Números (3º ano)</h1>
+</div>
+
+<div class="caixa">
+
+  <div class="cadeado" id="telaCadeado">
+    <div class="icone">🔒</div>
+    <h2>Gabarito bloqueado</h2>
+    <p style="margin-top:8px;">Digite o <b>código mágico</b> que aparece no final do simulado:</p>
+    <input id="campoCodigo" placeholder="SIM-__-__" maxlength="12">
+    <br>
+    <button class="btn" onclick="tentarDesbloquear()">Desbloquear 🔓</button>
+    <p class="erroCod" id="msgErro">Código inválido. Termine o simulado para ganhar o seu! 😉</p>
+    <p class="obs">💡 O código aparece na tela final do simulado (formato SIM-…).<br>
+    Os adultos têm um código especial. 😉</p>
+  </div>
+
+  <div id="conteudoGab">
+    <h2 style="margin:18px 0 4px;">✅ Tabela rápida de respostas</h2>
+    <table>
+      <tr><th>Q</th><th>R</th><th>Q</th><th>R</th><th>Q</th><th>R</th><th>Q</th><th>R</th><th>Q</th><th>R</th></tr>
+      <tr><td>1</td><td>b</td><td>6</td><td>d</td><td>11</td><td>a</td><td>16</td><td>b</td><td>21</td><td>c</td></tr>
+      <tr><td>2</td><td>b</td><td>7</td><td>a</td><td>12</td><td>b</td><td>17</td><td>c</td><td>22</td><td>b</td></tr>
+      <tr><td>3</td><td>b</td><td>8</td><td>b</td><td>13</td><td>c</td><td>18</td><td>b</td><td>23</td><td>b</td></tr>
+      <tr><td>4</td><td>c</td><td>9</td><td>c</td><td>14</td><td>c</td><td>19</td><td>b</td><td>24</td><td>c</td></tr>
+      <tr><td>5</td><td>c</td><td>10</td><td>b</td><td>15</td><td>a</td><td>20</td><td>a</td><td>25</td><td>b</td></tr>
+    </table>
+
+    <h2 style="margin:18px 0 4px;">💬 Comentários questão por questão</h2>
+
+    <div class="q"><h3>Questão 1 — Casa das dezenas</h3>
+      <p class="resp">Resposta: b) 6</p>
+      <p class="pq">Em 268, cada algarismo tem sua casa: 2 → centenas, 6 → dezenas, 8 → unidades. O 6 vale 60.</p>
+      <p class="errosComuns">⚠ Quem marcou 2 olhou as centenas; quem marcou 8, as unidades. Atenção à casa pedida!</p></div>
+
+    <div class="q"><h3>Questão 2 — Montar o número pelas ordens</h3>
+      <p class="resp">Resposta: b) 503</p>
+      <p class="pq">5 centenas (500) + 0 dezenas + 3 unidades = 503. O zero ocupa a casa das dezenas.</p>
+      <p class="errosComuns">⚠ 530 troca o lugar do zero; 53 esquece a centena. O zero no meio é a pegadinha clássica!</p></div>
+
+    <div class="q"><h3>Questão 3 — Quanto vale 1 centena</h3>
+      <p class="resp">Resposta: b) 100 unidades</p>
+      <p class="pq">1 centena = 10 dezenas = 100 unidades.</p>
+      <p class="errosComuns">⚠ 10 unidades formam apenas 1 dezena; 1000 unidades formam 1 unidade de milhar.</p></div>
+
+    <div class="q"><h3>Questão 4 — Formando o milhar</h3>
+      <p class="resp">Resposta: c) 1 unidade de milhar</p>
+      <p class="pq">10 centenas → 10 × 100 = 1000 = 1 unidade de milhar (UM).</p>
+      <p class="errosComuns">⚠ É a "escadinha" das ordens: 10 unidades = 1 dezena; 10 dezenas = 1 centena; 10 centenas = 1 UM.</p></div>
+
+    <div class="q"><h3>Questão 5 — Ábaco</h3>
+      <p class="resp">Resposta: c) 1309</p>
+      <p class="pq">1 argola no UM (1000) + 3 na C (300) + 0 na D + 9 na U (9) = 1309.</p>
+      <p class="errosComuns">⚠ 1039 coloca o 3 na casa errada. A haste sem argolas vale 0, mas a casa continua existindo!</p></div>
+
+    <div class="q"><h3>Questão 6 — Valor posicional</h3>
+      <p class="resp">Resposta: d) 4000</p>
+      <p class="pq">Em 4271, o 4 está na casa da unidade de milhar, então vale 4 × 1000 = 4000.</p>
+      <p class="errosComuns">⚠ O algarismo é 4, mas o VALOR dele depende da casa. Não confunda algarismo com valor!</p></div>
+
+    <div class="q"><h3>Questão 7 — Compor números</h3>
+      <p class="resp">Resposta: a) 2622</p>
+      <p class="pq">2000 + 600 + 20 + 2 = 2622.</p>
+      <p class="errosComuns">⚠ 26202 surge quando se "cola" os números em vez de somar as ordens.</p></div>
+
+    <div class="q"><h3>Questão 8 — Decompor com zero no meio</h3>
+      <p class="resp">Resposta: b) 7000 + 90 + 7</p>
+      <p class="pq">7097 tem 7 UM, 0 centenas, 9 dezenas e 7 unidades. A casa com zero não aparece na decomposição.</p>
+      <p class="errosComuns">⚠ 7000 + 900 + 7 seria 7907! O zero das centenas muda tudo.</p></div>
+
+    <div class="q"><h3>Questão 9 — Escrita por extenso</h3>
+      <p class="resp">Resposta: c) mil trezentos e cinco</p>
+      <p class="pq">1305 = 1000 + 300 + 5 → "mil trezentos e cinco". A casa das dezenas (0) não é lida.</p>
+      <p class="errosComuns">⚠ "Mil trezentos e cinquenta" seria 1350. Cuidado com a posição do zero!</p></div>
+
+    <div class="q"><h3>Questão 10 — Do extenso para o número</h3>
+      <p class="resp">Resposta: b) 4040</p>
+      <p class="pq">"Quatro mil" = 4000 e "quarenta" = 40 → 4040 (0 nas centenas e 0 nas unidades).</p>
+      <p class="errosComuns">⚠ 4004 seria "quatro mil e quatro"; 4400, "quatro mil e quatrocentos".</p></div>
+
+    <div class="q"><h3>Questão 11 — Ordens do número</h3>
+      <p class="resp">Resposta: a) 2 unidades de milhar, 8 centenas e 5 dezenas</p>
+      <p class="pq">2850 = 2000 + 800 + 50. Casa das unidades fica com 0.</p>
+      <p class="errosComuns">⚠ Leia casa por casa, da esquerda para a direita: UM, C, D, U.</p></div>
+
+    <div class="q"><h3>Questão 12 — Sucessor com virada</h3>
+      <p class="resp">Resposta: b) 4100</p>
+      <p class="pq">4099 + 1 = 4100. Quando o número termina em 99, as dezenas e unidades zeram e a centena sobe.</p>
+      <p class="errosComuns">⚠ 4098 é o antecessor. Sucessor é sempre 1 A MAIS.</p></div>
+
+    <div class="q"><h3>Questão 13 — Antecessor com virada</h3>
+      <p class="resp">Resposta: c) 7999</p>
+      <p class="pq">8000 − 1 = 7999.</p>
+      <p class="errosComuns">⚠ 8001 é o sucessor; 7990 está 10 atrás. O antecessor é apenas 1 a menos.</p></div>
+
+    <div class="q"><h3>Questão 14 — Senhas do banco</h3>
+      <p class="resp">Resposta: c) 732</p>
+      <p class="pq">Senha de Adriano: 730. Sucessor: 731. Sucessor do sucessor: 732.</p>
+      <p class="errosComuns">⚠ 731 é só um passo. "Sucessor do sucessor" pede DOIS passos para a frente!</p></div>
+
+    <div class="q"><h3>Questão 15 — Reta numérica</h3>
+      <p class="resp">Resposta: a) 5999</p>
+      <p class="pq">A sequência anda de 1 em 1: 5996, 5997, 5998, 5999, 6000.</p>
+      <p class="errosComuns">⚠ Mesmo perto da virada do milhar, a regra é a mesma: cada passo soma 1.</p></div>
+
+    <div class="q"><h3>Questão 16 — Ordem crescente</h3>
+      <p class="resp">Resposta: b) 1099 &lt; 1134 &lt; 1143</p>
+      <p class="pq">Milhares empatam (1). Centenas: 0 &lt; 1 → 1099 é o menor. Entre 1134 e 1143, dezenas 3 &lt; 4.</p>
+      <p class="errosComuns">⚠ 1099 "parece" grande por causa dos noves, mas a centena 0 o deixa menor que 1134!</p></div>
+
+    <div class="q"><h3>Questão 17 — Comparação</h3>
+      <p class="resp">Resposta: c) Zoológico C</p>
+      <p class="pq">2130, 2095 e 2310 têm o mesmo milhar (2). Nas centenas: 3 &gt; 1 &gt; 0 → 2310 vence.</p>
+      <p class="errosComuns">⚠ Compare casa por casa, começando da maior (milhar).</p></div>
+
+    <div class="q"><h3>Questão 18 — Comparar para concluir</h3>
+      <p class="resp">Resposta: b) A família economizou água em abril</p>
+      <p class="pq">5640 &lt; 7805 (milhares: 5 &lt; 7). Consumo menor = economia!</p>
+      <p class="errosComuns">⚠ A pergunta pede a frase VERDADEIRA — sempre confira cada alternativa com calma.</p></div>
+
+    <div class="q"><h3>Questão 19 — Ler tabela (maior valor)</h3>
+      <p class="resp">Resposta: b) aves</p>
+      <p class="pq">Comparando 610, 240, 148, 107 e 49, o maior é 610 → aves.</p>
+      <p class="errosComuns">⚠ 610 tem 6 centenas — ganha de todos os outros, que têm 2, 1 ou 0 centenas.</p></div>
+
+    <div class="q"><h3>Questão 20 — Ler tabela (menor valor)</h3>
+      <p class="resp">Resposta: a) anfíbios</p>
+      <p class="pq">O menor número da tabela é 49 (nem chega a 1 centena) → anfíbios.</p>
+      <p class="errosComuns">⚠ 107 (répteis) parece pequeno, mas tem 1 centena — é maior que 49.</p></div>
+
+    <div class="q"><h3>Questão 21 — Comparar barras do gráfico</h3>
+      <p class="resp">Resposta: c) 15</p>
+      <p class="pq">Turma C = 25 e turma B = 10. Diferença: 25 − 10 = 15.</p>
+      <p class="errosComuns">⚠ 35 é a SOMA das duas turmas. "A mais" pede a diferença (subtração)!</p></div>
+
+    <div class="q"><h3>Questão 22 — Tabela de dupla entrada</h3>
+      <p class="resp">Resposta: b) 8</p>
+      <p class="pq">"Beleza" se escreve com Z. Os 12 que usaram Z acertaram; os 8 que usaram S erraram.</p>
+      <p class="errosComuns">⚠ A pergunta era quem ERROU. Leia o enunciado duas vezes antes de responder!</p></div>
+
+    <div class="q"><h3>Questão 23 — Contagem com tracinhos</h3>
+      <p class="resp">Resposta: b) 17</p>
+      <p class="pq">3 grupos de 5 = 15, mais 2 tracinhos soltos = 17 votos.</p>
+      <p class="errosComuns">⚠ 15 esquece os 2 soltos; 32 multiplica errado. Grupos de 5 + o resto!</p></div>
+
+    <div class="q"><h3>Questão 24 — Escala do gráfico</h3>
+      <p class="resp">Resposta: c) 50</p>
+      <p class="pq">Cada quadradinho vale 5 → 10 quadradinhos = 10 × 5 = 50 gibis.</p>
+      <p class="errosComuns">⚠ 10 é o número de quadradinhos, não de gibis. A escala multiplica!</p></div>
+
+    <div class="q"><h3>Questão 25 — Combinações</h3>
+      <p class="resp">Resposta: b) 4</p>
+      <p class="pq">Cada consoante combina com cada vogal: BA, BO, LA, LO → 2 × 2 = 4 sílabas.</p>
+      <p class="errosComuns">⚠ 6 seria com 3 vogais (2 × 3). Conte com organização: primeiro o B com tudo, depois o L.</p></div>
+
+    <p class="obs" style="text-align:center;">📚 Errou alguma? Volte ao bloco correspondente na Leitura Guiada e refaça o simulado. Treino leva à medalha! 🏅</p>
+  </div>
+</div>
+
+<script>
+function tentarDesbloquear(){
+  var v = document.getElementById('campoCodigo').value.trim().toUpperCase();
+  var padrao = /^SIM-(\d|1\d|2[0-5])-[A-Z0-9]{2}$/;
+  if(v==='ADULTO-OK' || padrao.test(v)){
+    try{ localStorage.setItem('gabaritoMat3Liberado','1'); }catch(e){}
+    mostrarGabarito();
+  } else {
+    document.getElementById('msgErro').style.display='block';
+  }
+}
+function mostrarGabarito(){
+  document.getElementById('telaCadeado').style.display='none';
+  document.getElementById('conteudoGab').style.display='block';
+}
+try{
+  if(localStorage.getItem('gabaritoMat3Liberado')==='1' || localStorage.getItem('simuladoMat3Feito')==='1'){
+    mostrarGabarito();
+  }
+}catch(e){}
+document.getElementById('campoCodigo').addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'){ tentarDesbloquear(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática 3º Ano — Expedição dos Números 🦜🔢</title>
+<style>
+  :root{
+    --azul:#1e6fd9; --rosa:#e84d8a; --verde:#2eaf6b; --laranja:#f5862e;
+    --roxo:#7c4dd9; --amarelo:#f7c948; --creme:#fff8ee; --escuro:#2b3a55;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Verdana, Arial, sans-serif;
+    background:linear-gradient(160deg,#e3f6e8 0%,#fff6e3 50%,#e3eeff 100%);
+    min-height:100vh; color:var(--escuro);
+  }
+  .topo{
+    background:linear-gradient(90deg,#1c8a4e,var(--azul));
+    color:#fff; text-align:center; padding:18px 10px 14px;
+    border-bottom:6px solid var(--amarelo);
+  }
+  .topo h1{font-size:1.5em;}
+  .topo p{opacity:.92; font-size:.95em; margin-top:4px;}
+  .abas{
+    display:flex; justify-content:center; gap:8px; flex-wrap:wrap;
+    background:#ffffffd9; padding:10px; position:sticky; top:0; z-index:50;
+    box-shadow:0 2px 8px #0002;
+  }
+  .aba{
+    border:none; border-radius:24px; padding:10px 20px; font-size:1em;
+    font-weight:bold; cursor:pointer; background:#e9f3ec; color:var(--escuro);
+    transition:.2s;
+  }
+  .aba:hover{transform:translateY(-2px);}
+  .aba.ativa{background:#1c8a4e; color:#fff; box-shadow:0 3px 8px #1c8a4e55;}
+  .painel{display:none; max-width:880px; margin:0 auto; padding:18px 14px 60px;}
+  .painel.ativo{display:block;}
+
+  /* ===== barra de progresso e estrelas ===== */
+  .placarBox{
+    background:#fff; border-radius:16px; padding:12px 16px; margin:12px 0;
+    box-shadow:0 3px 10px #0001; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .barraFundo{flex:1; min-width:200px; background:#e8edf5; border-radius:12px; height:20px; overflow:hidden;}
+  .barraFrente{height:100%; width:0%; border-radius:12px;
+    background:linear-gradient(90deg,var(--verde),var(--amarelo)); transition:width .6s;}
+  .estrelas{font-size:1.25em; letter-spacing:2px;}
+
+  /* ===== blocos da leitura guiada ===== */
+  .bloco{border-radius:18px; margin:16px 0; overflow:hidden; box-shadow:0 4px 12px #0002; background:#fff;}
+  .bloco h2{
+    padding:16px 18px; color:#fff; cursor:pointer; font-size:1.12em;
+    display:flex; justify-content:space-between; align-items:center; user-select:none;
+  }
+  .bloco h2 .seta{transition:.3s;}
+  .bloco.aberto h2 .seta{transform:rotate(90deg);}
+  .conteudo{display:none; padding:18px;}
+  .bloco.aberto .conteudo{display:block; animation:surgir .4s;}
+  @keyframes surgir{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .b1 h2{background:var(--laranja);} .b2 h2{background:#1c8a4e;}
+  .b3 h2{background:var(--rosa);}    .b4 h2{background:var(--roxo);}
+  .b5 h2{background:var(--azul);}    .b6 h2{background:#0ea5a5;}
+  .b7 h2{background:#d94f30;}        .b8 h2{background:#5b6acf;}
+  .conteudo p{margin:10px 0; line-height:1.65; font-size:1.02em;}
+  .caixinha{
+    background:var(--creme); border:2px dashed var(--laranja); border-radius:14px;
+    padding:14px 16px; margin:14px 0;
+  }
+  .caixinha h4{color:var(--laranja); margin-bottom:8px;}
+  .caixinha ul{margin-left:20px; line-height:1.7;}
+  .exemplo{
+    background:#eef6ff; border-left:6px solid var(--azul); border-radius:0 12px 12px 0;
+    padding:12px 14px; margin:12px 0; line-height:1.6;
+  }
+  .quadroOrdens{
+    border-collapse:collapse; margin:10px auto; background:#fff;
+  }
+  .quadroOrdens th{background:var(--azul); color:#fff; padding:6px 14px; border:1px solid #dbe3ef;}
+  .quadroOrdens td{padding:6px 14px; border:1px solid #dbe3ef; text-align:center; font-weight:bold; font-size:1.1em;}
+
+  /* ===== quiz ===== */
+  .quiz{background:#f5f7fb; border-radius:14px; padding:14px; margin-top:16px;}
+  .quiz h4{margin-bottom:10px; color:var(--azul);}
+  .perg{background:#fff; border-radius:12px; padding:12px; margin:10px 0; box-shadow:0 2px 6px #0001;}
+  .perg p{font-weight:bold; margin-bottom:8px;}
+  .ops{display:flex; flex-direction:column; gap:7px;}
+  .op{
+    text-align:left; border:2px solid #dbe3ef; background:#fff; border-radius:10px;
+    padding:9px 12px; font-size:1em; cursor:pointer; transition:.15s;
+  }
+  .op:hover{border-color:var(--azul); background:#f0f6ff;}
+  .op.certa{background:#d9f5e5; border-color:var(--verde); animation:pulinho .4s;}
+  .op.errada{background:#ffe1e1; border-color:#e05555; animation:treme .35s;}
+  .op:disabled{cursor:default; opacity:.85;}
+  @keyframes pulinho{50%{transform:scale(1.04);}}
+  @keyframes treme{25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+  .feedback{margin-top:8px; font-size:.95em; display:none; border-radius:8px; padding:8px 10px;}
+  .feedback.show{display:block;}
+  .feedback.ok{background:#d9f5e5; color:#19713f;}
+  .feedback.nok{background:#ffe9e9; color:#a33;}
+
+  /* ===== resumo ===== */
+  .gradePalavras{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:14px 0;}
+  .cardPalavra{
+    background:#fff; border-radius:14px; padding:14px; box-shadow:0 3px 9px #0002;
+    border-top:6px solid var(--azul);
+  }
+  .cardPalavra:nth-child(3n+2){border-top-color:var(--rosa);}
+  .cardPalavra:nth-child(3n){border-top-color:var(--verde);}
+  .cardPalavra b{font-size:1.05em;}
+  .cardPalavra p{font-size:.95em; margin-top:6px; line-height:1.5;}
+  .dicas{
+    background:#fff3cd; border:2px solid var(--amarelo); border-radius:14px;
+    padding:16px; margin:16px 0; line-height:1.8;
+  }
+  .dicas h3{color:#9c6f00; margin-bottom:8px;}
+  .relampago .pergR{
+    background:#fff; border-radius:12px; margin:8px 0; padding:12px 14px; cursor:pointer;
+    box-shadow:0 2px 7px #0001; transition:.2s;
+  }
+  .relampago .pergR:hover{transform:translateX(4px);}
+  .pergR .resp{display:none; margin-top:8px; color:#19713f; font-weight:bold;}
+  .pergR.aberta .resp{display:block;}
+  .secTit{margin:22px 0 8px; color:var(--escuro); border-bottom:3px solid var(--amarelo); display:inline-block; padding-bottom:3px;}
+
+  /* ===== jogo V/F ===== */
+  .vfCard{
+    background:#fff; border-radius:18px; padding:22px; margin:14px 0;
+    box-shadow:0 4px 14px #0002; text-align:center;
+  }
+  .vfFrase{font-size:1.18em; line-height:1.6; min-height:80px; display:flex; align-items:center; justify-content:center;}
+  .vfBotoes{display:flex; gap:14px; justify-content:center; margin-top:16px;}
+  .btnV,.btnF{
+    border:none; border-radius:14px; padding:14px 34px; font-size:1.15em; font-weight:bold;
+    cursor:pointer; color:#fff; transition:.15s;
+  }
+  .btnV{background:var(--verde);} .btnF{background:#e05555;}
+  .btnV:hover,.btnF:hover{transform:scale(1.06);}
+  .vfExp{margin-top:14px; border-radius:12px; padding:12px; display:none; text-align:left; line-height:1.55;}
+  .vfExp.ok{display:block; background:#d9f5e5; color:#19713f;}
+  .vfExp.nok{display:block; background:#ffe9e9; color:#a33;}
+  .btnProx,.btnJogar{
+    margin-top:14px; border:none; border-radius:24px; padding:12px 28px; font-size:1.05em;
+    font-weight:bold; cursor:pointer; background:var(--azul); color:#fff;
+  }
+  .btnProx:hover,.btnJogar:hover{transform:scale(1.04);}
+  .telaFinal{text-align:center; padding:30px 10px;}
+  .telaFinal h2{font-size:1.6em; margin-bottom:10px;}
+  .telaFinal .notaGrande{font-size:3em; margin:10px 0;}
+  .confete{font-size:2em;}
+  .rodape{
+    text-align:center; padding:18px; color:#7a8499; font-size:.9em;
+  }
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <h1>🦜 Expedição dos Números 🔢</h1>
+  <p>3º ano • Unidades 3 e 4 • Prova de quarta-feira, 10/06 — Você consegue! 💪</p>
+</div>
+
+<div class="abas">
+  <button class="aba ativa" data-painel="p-leitura">📖 Leitura Guiada</button>
+  <button class="aba" data-painel="p-resumo">⭐ Resumo da Prova</button>
+  <button class="aba" data-painel="p-vf">🎮 Verdadeiro ou Falso</button>
+</div>
+
+<!-- ============ LEITURA GUIADA ============ -->
+<div class="painel ativo" id="p-leitura">
+
+  <div class="placarBox">
+    <span>🚀 Progresso:</span>
+    <div class="barraFundo"><div class="barraFrente" id="barraLG"></div></div>
+    <span id="pctLG">0%</span>
+    <span class="estrelas" id="estrelasLG">☆☆☆☆☆☆☆☆</span>
+  </div>
+
+  <p style="background:#fff;border-radius:14px;padding:14px;box-shadow:0 3px 9px #0001;line-height:1.6;">
+    🧭 <b>Bem-vindo à Expedição dos Números!</b> A exploradora <b>Nina</b> e o jacaré <b>Caco</b> vão
+    viajar pelo Brasil contando os animais e as plantas dos institutos de preservação — e no final
+    viram <b>detetives de tabelas e gráficos</b>! Clique em cada bloco para abrir, leia com calma e
+    responda às perguntinhas. Cada bloco completo acende uma estrela! ⭐
+  </p>
+
+  <!-- BLOCO 1 -->
+  <div class="bloco b1" id="bl1">
+    <h2 onclick="abrirBloco('bl1')">🦜 Bloco 1 — Centena, dezena e unidade <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>Nina visitou um instituto que cuida de <b>207 mamíferos</b> e <b>385 aves</b>.
+      Para entender números assim, usamos o <b>quadro de ordens</b>:</p>
+      <table class="quadroOrdens">
+        <tr><th>Centena (C)</th><th>Dezena (D)</th><th>Unidade (U)</th></tr>
+        <tr><td>3</td><td>8</td><td>5</td></tr>
+      </table>
+      <div class="exemplo">
+        🔎 No número <b>385</b>: o 3 vale <b>300</b> (3 centenas), o 8 vale <b>80</b> (8 dezenas)
+        e o 5 vale <b>5</b> (5 unidades).<br>
+        E no <b>207</b>? 2 centenas, <b>0 dezenas</b> e 7 unidades — o zero marca que a casa está vazia!
+      </div>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li><b>1 dezena</b> = 10 unidades.</li>
+          <li><b>1 centena</b> = 10 dezenas = 100 unidades.</li>
+          <li>Cada algarismo tem um <b>valor</b> que depende da casa onde ele está.</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) No número 385, qual algarismo está na casa das dezenas?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl1','O 3 está na casa das CENTENAS.')">3</button>
+            <button class="op" onclick="responder(this,true,'bl1','Isso! O 8 está na casa das dezenas e vale 80. ✔')">8</button>
+            <button class="op" onclick="responder(this,false,'bl1','O 5 está na casa das UNIDADES.')">5</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) Que número tem 4 centenas, 0 dezenas e 9 unidades?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl1','49 só tem 4 dezenas e 9 unidades. Faltou a centena!')">49</button>
+            <button class="op" onclick="responder(this,true,'bl1','Perfeito! 400 + 0 + 9 = 409. O zero segura a casa das dezenas. 🎯')">409</button>
+            <button class="op" onclick="responder(this,false,'bl1','490 tem 9 DEZENAS e 0 unidades — é o contrário!')">490</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) 1 centena é o mesmo que...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl1','Muito bem! 1 centena = 10 dezenas = 100 unidades. ✔')">10 dezenas</button>
+            <button class="op" onclick="responder(this,false,'bl1','10 unidades formam apenas 1 DEZENA.')">10 unidades</button>
+            <button class="op" onclick="responder(this,false,'bl1','1000 unidades formam 1 unidade de MILHAR.')">1000 unidades</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 2 -->
+  <div class="bloco b2" id="bl2">
+    <h2 onclick="abrirBloco('bl2')">🌳 Bloco 2 — A unidade de milhar <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>O instituto cultiva <b>1000 plantas</b> de iresine! Para mostrar o número 1000,
+      precisamos de uma casa nova no quadro de ordens: a <b>unidade de milhar (UM)</b>.</p>
+      <table class="quadroOrdens">
+        <tr><th>UM</th><th>C</th><th>D</th><th>U</th></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+      </table>
+      <div class="exemplo">
+        ✨ <b>1 unidade de milhar = 10 centenas = 100 dezenas = 1000 unidades</b>
+      </div>
+      <p>No zoológico, Nina e Caco contaram <b>1164 répteis</b>: 1 unidade de milhar,
+      1 centena, 6 dezenas e 4 unidades. No ábaco, cada haste é uma casa:
+      <b>UM • C • D • U</b>!</p>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li><b>UM</b> é a abreviação de <b>unidade de milhar</b> (1000).</li>
+          <li>Juntando <b>10 centenas</b>, formamos 1 unidade de milhar.</li>
+          <li>Números com 4 algarismos têm 4 ordens: UM, C, D e U.</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) Juntando 10 centenas, formamos...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl2','10 unidades formam 1 dezena. Centenas são bem maiores!')">1 dezena</button>
+            <button class="op" onclick="responder(this,true,'bl2','Isso! 10 × 100 = 1000 → 1 unidade de milhar. 🌟')">1 unidade de milhar</button>
+            <button class="op" onclick="responder(this,false,'bl2','100 centenas seriam 10 000! Aqui são só 10.')">10 unidades de milhar</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) No número 1164, o primeiro algarismo 1 (da esquerda) vale...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl2','Se valesse 1, seria a casa das unidades. Ele está na casa UM!')">1</button>
+            <button class="op" onclick="responder(this,false,'bl2','100 seria na casa das centenas. Ele está uma casa antes!')">100</button>
+            <button class="op" onclick="responder(this,true,'bl2','Perfeito! Na casa da unidade de milhar, o 1 vale 1000. 🐊')">1000</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) Caco montou no ábaco: 2 argolas no UM, 4 na C, nenhuma na D e nenhuma na U. Que número é?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl2','24 só tem dezenas e unidades. As argolas estavam no UM e na C!')">24</button>
+            <button class="op" onclick="responder(this,true,'bl2','Muito bem! 2000 + 400 = 2400. ✔')">2400</button>
+            <button class="op" onclick="responder(this,false,'bl2','Quase! 4200 seria 4 no UM e 2 na C — o contrário.')">4200</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 3 -->
+  <div class="bloco b3" id="bl3">
+    <h2 onclick="abrirBloco('bl3')">🧩 Bloco 3 — Decompor e compor números <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>Somando os animais protegidos, Nina encontrou <b>1756</b>. <b>Decompor</b> é separar
+      o número mostrando o valor de cada algarismo:</p>
+      <div class="exemplo">
+        🧩 <b>1756 = 1000 + 700 + 50 + 6</b><br>
+        (1 UM + 7 centenas + 5 dezenas + 6 unidades)
+      </div>
+      <p><b>Compor</b> é o caminho de volta: juntar as partes para descobrir o número!</p>
+      <div class="exemplo">
+        🔁 9000 + 500 + 40 + 6 = <b>9546</b> &nbsp;|&nbsp; 200 + 10 + 2 = <b>212</b>
+      </div>
+      <p>💰 Funciona com dinheiro também! O abrigo de animais recebeu <b>2850 reais</b>:
+      2 notas de mil (UM), 8 notas de cem (C) e 5 notas de dez (D).</p>
+      <p>⚠️ <b>Cuidado com o zero!</b> 7097 = 7000 + 90 + 7. A casa das centenas está vazia,
+      então não aparece na decomposição!</p>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li><b>Decompor</b>: separar (1756 = 1000 + 700 + 50 + 6).</li>
+          <li><b>Compor</b>: juntar (1000 + 700 + 50 + 6 = 1756).</li>
+          <li>Casa com <b>zero</b> não aparece na decomposição.</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) Qual número é formado por 3000 + 100 + 40 + 5?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl3','Isso! 3 UM + 1 C + 4 D + 5 U = 3145. 🎉')">3145</button>
+            <button class="op" onclick="responder(this,false,'bl3','Confira a casa das centenas: é 1, não 4!')">3415</button>
+            <button class="op" onclick="responder(this,false,'bl3','31 405 tem 5 algarismos — aqui são só 4 casas.')">31405</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) A decomposição correta de 2622 é...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl3','2000 + 62 + 2 mistura dezenas e unidades. Separe cada casa!')">2000 + 62 + 2</button>
+            <button class="op" onclick="responder(this,true,'bl3','Perfeito! 2 UM + 6 C + 2 D + 2 U. ✔')">2000 + 600 + 20 + 2</button>
+            <button class="op" onclick="responder(this,false,'bl3','200 + 600 + 20 + 2 = 822. O primeiro 2 vale 2000!')">200 + 600 + 20 + 2</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) O equipamento custou 1999 reais. Esse número tem...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl3','O 1 está na casa do MILHAR, não da centena.')">1 centena e 9 unidades de milhar</button>
+            <button class="op" onclick="responder(this,true,'bl3','Isso! 1 UM, 9 C, 9 D e 9 U = 1000+900+90+9. 💰')">1 unidade de milhar, 9 centenas, 9 dezenas e 9 unidades</button>
+            <button class="op" onclick="responder(this,false,'bl3','19 centenas até existe, mas a decomposição por casas é 1 UM + 9 C + 9 D + 9 U.')">19 dezenas e 99 unidades</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 4 -->
+  <div class="bloco b4" id="bl4">
+    <h2 onclick="abrirBloco('bl4')">✏️ Bloco 4 — Ler e escrever números <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>Nina anota tudo no diário de bordo — e escreve os números <b>por extenso</b>!</p>
+      <div class="exemplo">
+        📓 <b>3145</b> → três mil, cento e quarenta e cinco<br>
+        <b>5640</b> → cinco mil, seiscentos e quarenta<br>
+        <b>7805</b> → sete mil, oitocentos e cinco<br>
+        <b>1090</b> → mil e noventa<br>
+        <b>6002</b> → seis mil e dois
+      </div>
+      <p>⚠️ <b>Pegadinha do zero:</b> em 6002, as casas das centenas e das dezenas estão vazias.
+      Lemos só "seis mil <b>e dois</b>" — nada de "seiscentos e dois"!</p>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li>Primeiro lemos os <b>milhares</b>, depois o resto: 4 271 = "quatro mil, duzentos e setenta e um".</li>
+          <li>Casas com <b>zero</b> não são lidas.</li>
+          <li>1090 = "mil e noventa" (não tem centena para ler!).</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) Como se lê o número 7805?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl4','78 e 05? A vírgula não existe aqui — leia as 4 casas juntas!')">setenta e oito e cinco</button>
+            <button class="op" onclick="responder(this,true,'bl4','Isso! 7000 + 800 + 5 → sete mil, oitocentos e cinco. ✔')">sete mil, oitocentos e cinco</button>
+            <button class="op" onclick="responder(this,false,'bl4','Oitocentos e cinquenta seria 850. O zero está na casa das dezenas!')">sete mil, oitocentos e cinquenta</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) "Dois mil, seiscentos e vinte e dois" em algarismos é...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl4','Perfeito! 2000 + 600 + 20 + 2 = 2622. 📓')">2622</button>
+            <button class="op" onclick="responder(this,false,'bl4','2602 seria "dois mil, seiscentos e dois" — faltou o vinte!')">2602</button>
+            <button class="op" onclick="responder(this,false,'bl4','2262 seria "dois mil, duzentos e sessenta e dois".')">2262</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) O número 6002 se lê...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl4','Seiscentos e dois é 602 — três algarismos só!')">seiscentos e dois</button>
+            <button class="op" onclick="responder(this,false,'bl4','Sessenta e dois é 62. Aqui temos seis MIL!')">sessenta e dois</button>
+            <button class="op" onclick="responder(this,true,'bl4','Muito bem! As casas do meio estão vazias: seis mil e dois. 🎯')">seis mil e dois</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 5 -->
+  <div class="bloco b5" id="bl5">
+    <h2 onclick="abrirBloco('bl5')">🐾 Bloco 5 — Antecessor e sucessor <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>Na praia, cada árvore protegida ganhou uma plaquinha numerada: 2341, 2342, 2343, 2344...
+      Todo número tem dois <b>vizinhos</b>:</p>
+      <div class="exemplo">
+        ⬅️ <b>Antecessor</b>: o vizinho da esquerda — sempre <b>1 a menos</b>.<br>
+        ➡️ <b>Sucessor</b>: o vizinho da direita — sempre <b>1 a mais</b>.<br><br>
+        O antecessor de <b>2344</b> é <b>2343</b> e o sucessor é <b>2345</b>.
+      </div>
+      <p>⚠️ <b>Atenção na virada!</b> O sucessor de <b>7999</b> é <b>8000</b> —
+      e o antecessor de <b>3000</b> é <b>2999</b>. Quando o número termina em 9 ou
+      em 0, as casas todas podem mudar!</p>
+      <div class="exemplo">
+        🏦 No banco, Adriano pegou a senha <b>521</b>. Camilo pegou o <b>antecessor</b>: 520.
+        Rogério pegou o <b>sucessor do sucessor</b>: 522 → <b>523</b>!
+      </div>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li><b>Antecessor</b> = número − 1 (vem imediatamente antes).</li>
+          <li><b>Sucessor</b> = número + 1 (vem imediatamente depois).</li>
+          <li>Exemplos: 9 → 10; 99 → 100; 999 → 1000; 7999 → 8000.</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) Qual é o sucessor de 7999?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl5','7998 é o ANTECESSOR (1 a menos).')">7998</button>
+            <button class="op" onclick="responder(this,true,'bl5','Isso! 7999 + 1 = 8000. Todas as casas viraram! 🎉')">8000</button>
+            <button class="op" onclick="responder(this,false,'bl5','7990 está 9 atrás. O sucessor é só 1 a mais!')">7990</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) Qual é o antecessor de 3000?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl5','Perfeito! 3000 − 1 = 2999. ✔')">2999</button>
+            <button class="op" onclick="responder(this,false,'bl5','3001 é o SUCESSOR. O antecessor vem antes!')">3001</button>
+            <button class="op" onclick="responder(this,false,'bl5','2900 está 100 atrás. O antecessor é apenas 1 a menos.')">2900</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) Maria pegou a senha 645. João pegou o sucessor do sucessor da senha dela. Qual é a senha de João?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl5','646 é só o primeiro sucessor. Tem que andar mais um!')">646</button>
+            <button class="op" onclick="responder(this,true,'bl5','Muito bem! 645 → 646 → 647. Dois passos para a frente! 🐾')">647</button>
+            <button class="op" onclick="responder(this,false,'bl5','644 é o antecessor — direção errada!')">644</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 6 -->
+  <div class="bloco b6" id="bl6">
+    <h2 onclick="abrirBloco('bl6')">⚖️ Bloco 6 — Comparar, ordenar e a reta numérica <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>Quatro zoológicos contaram seus animais: A tem <b>1134</b>, B tem <b>2400</b>,
+      C tem <b>1300</b> e D tem <b>1578</b>. Qual tem mais? Vamos comparar!</p>
+      <div class="caixinha">
+        <h4>📦 Os passos da comparação</h4>
+        <ul>
+          <li><b>1º</b> Compare a <b>unidade de milhar</b>: 2400 ganha de todos (2 &gt; 1)!</li>
+          <li><b>2º</b> Se empatar, compare as <b>centenas</b>: 1578 &gt; 1300 &gt; 1134.</li>
+          <li><b>3º</b> Continue com dezenas e unidades, casa por casa.</li>
+        </ul>
+      </div>
+      <div class="exemplo">
+        🏆 Ordem <b>crescente</b> (do menor para o maior): 1134 &lt; 1300 &lt; 1578 &lt; 2400<br>
+        📉 Ordem <b>decrescente</b> (do maior para o menor): 2400 &gt; 1578 &gt; 1300 &gt; 1134
+      </div>
+      <p>Na <b>reta numérica</b>, os números ficam em ordem e a setinha mostra para onde eles
+      <b>crescem</b>. Entre 2237 e 2239 mora o... <b>2238</b>!</p>
+      <div class="exemplo">
+        💧 A família de Caco gastou <b>7805 litros</b> de água em março e <b>5640 litros</b> em abril.
+        Como 5640 &lt; 7805, a família <b>economizou</b> água! 🚰
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) Qual número é maior: 9489 ou 9842?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl6','Compare as centenas: 4 < 8. O 9489 perde!')">9489</button>
+            <button class="op" onclick="responder(this,true,'bl6','Isso! Milhares iguais (9), aí olhamos as centenas: 8 > 4. ✔')">9842</button>
+            <button class="op" onclick="responder(this,false,'bl6','Não são iguais — as centenas são diferentes (4 e 8).')">São iguais</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) Coloque em ordem crescente: 1134, 2400 e 1300.</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl6','Perfeito! Do menor para o maior. 🏆')">1134 &lt; 1300 &lt; 2400</button>
+            <button class="op" onclick="responder(this,false,'bl6','Essa é a ordem DECRESCENTE (do maior para o menor).')">2400 &gt; 1300 &gt; 1134</button>
+            <button class="op" onclick="responder(this,false,'bl6','Cuidado: 1134 < 1300 (compare as centenas: 1 < 3).')">1300 &lt; 1134 &lt; 2400</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) Na reta numérica: 2235, 2236, 2237, ____, 2239. Que número falta?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl6','2240 vem DEPOIS do 2239.')">2240</button>
+            <button class="op" onclick="responder(this,true,'bl6','Muito bem! Entre 2237 e 2239 mora o 2238. 📏')">2238</button>
+            <button class="op" onclick="responder(this,false,'bl6','2230 vem bem antes do 2235!')">2230</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 7 -->
+  <div class="bloco b7" id="bl7">
+    <h2 onclick="abrirBloco('bl7')">📊 Bloco 7 — Tabelas e gráficos <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>Agora Nina e Caco viram <b>detetives dos dados</b>! A professora perguntou qual a
+      história favorita da turma e marcou os votos com <b>tracinhos agrupados de 5 em 5</b>
+      (fica muito mais fácil de contar!).</p>
+      <div class="exemplo">
+        🗳️ Resultado na <b>tabela de frequência</b> (frequência = quantos votos cada um recebeu):<br>
+        O Pequeno Príncipe: <b>11</b> • A Lebre e a Tartaruga: <b>8</b> • O Patinho Feio: <b>5</b> •
+        Alice no País das Maravilhas: <b>4</b> • Pinóquio: <b>2</b><br>
+        Total de votos: 11 + 8 + 5 + 4 + 2 = <b>30 estudantes</b>!
+      </div>
+      <p>Esses dados podem virar um <b>gráfico de barras</b>: cada barra mostra uma quantidade.
+      Barras deitadas = gráfico de barras <b>horizontais</b>; barras em pé = <b>verticais</b>.
+      A barra mais comprida (ou mais alta) é sempre o campeão!</p>
+      <div class="exemplo">
+        📚 Doação de gibis: Turma da Mônica <b>65</b>, Calvin e Haroldo <b>60</b>, Tio Patinhas <b>55</b>,
+        Mafalda <b>50</b>, Garfield <b>45</b>.<br>
+        No gráfico, cada quadradinho vale <b>5 gibis</b> — então a barra da Mafalda tem
+        50 ÷ 5 = <b>10 quadradinhos</b>! Isso é a <b>escala</b> do gráfico.
+      </div>
+      <p>🐶 Outro gráfico mostrou os estudantes com animais de estimação:
+      3º ano A = <b>20</b>, B = <b>10</b>, C = <b>25</b>, D = <b>15</b>.
+      Campeã: turma C! E a turma C tem 25 − 10 = <b>15 a mais</b> que a turma B.</p>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li><b>Tabela de frequência</b>: mostra quantas vezes cada resposta apareceu.</li>
+          <li><b>Gráfico de barras</b>: compara quantidades com barras (verticais ou horizontais).</li>
+          <li><b>Escala</b>: quanto vale cada quadradinho ou risquinho do gráfico.</li>
+          <li>Tracinhos de <b>5 em 5</b> ajudam a contar os votos.</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>✏️ Mostre que entendeu!</h4>
+        <div class="perg">
+          <p>1) Na pesquisa das histórias (Pequeno Príncipe 11, Lebre e Tartaruga 8, Patinho Feio 5, Alice 4, Pinóquio 2), qual foi a mais votada?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl7','Isso! 11 votos — a maior frequência da tabela. 👑')">O Pequeno Príncipe</button>
+            <button class="op" onclick="responder(this,false,'bl7','A Lebre e a Tartaruga ficou em 2º com 8 votos.')">A Lebre e a Tartaruga</button>
+            <button class="op" onclick="responder(this,false,'bl7','Pinóquio teve a MENOR frequência: só 2 votos.')">Pinóquio</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) No gráfico dos animais de estimação (A = 20, B = 10, C = 25, D = 15), qual turma tem MENOS estudantes com bichinhos?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl7','A turma C é a CAMPEÃ, com 25!')">3º ano C</button>
+            <button class="op" onclick="responder(this,true,'bl7','Muito bem! 10 é a barra mais baixinha. 🐹')">3º ano B</button>
+            <button class="op" onclick="responder(this,false,'bl7','A turma D tem 15 — não é a menor (B tem 10).')">3º ano D</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) Se cada quadradinho do gráfico vale 5 gibis, uma barra com 9 quadradinhos mostra...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl7','9 é o número de quadradinhos. Cada um vale 5!')">9 gibis</button>
+            <button class="op" onclick="responder(this,true,'bl7','Perfeito! 9 × 5 = 45 gibis. Você dominou a escala! 📊')">45 gibis</button>
+            <button class="op" onclick="responder(this,false,'bl7','90 seria se cada quadradinho valesse 10.')">90 gibis</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BLOCO 8 -->
+  <div class="bloco b8" id="bl8">
+    <h2 onclick="abrirBloco('bl8')">🏁 Bloco 8 — Chances, combinações e o grande desafio! <span class="seta">▶</span></h2>
+    <div class="conteudo">
+      <p>🎲 Última parada! Algumas coisas acontecem <b>com certeza</b>, outras são
+      <b>possíveis</b> e outras são <b>impossíveis</b>:</p>
+      <div class="exemplo">
+        ✅ <b>Com certeza</b>: depois do sábado vem o domingo.<br>
+        🤔 <b>Possível</b>: chover amanhã.<br>
+        ❌ <b>Impossível</b>: um dado comum cair no número 7 (ele só vai até o 6!).
+      </div>
+      <p>🔤 E dá para <b>combinar</b> letras como na Língua Portuguesa! Com as consoantes
+      <b>L</b> e <b>R</b> e as vogais <b>A</b>, <b>E</b> e <b>O</b>, formamos sílabas de
+      consoante + vogal: LA, LE, LO, RA, RE, RO — <b>6 combinações</b> (2 × 3)!</p>
+      <div class="caixinha">
+        <h4>📦 Caixinha de conceitos</h4>
+        <ul>
+          <li><b>Com certeza</b>: sempre acontece. <b>Possível</b>: pode acontecer. <b>Impossível</b>: nunca acontece.</li>
+          <li><b>Combinação</b>: juntar cada item de um grupo com cada item do outro.</li>
+        </ul>
+      </div>
+      <div class="quiz">
+        <h4>🌟 Desafio final (tudo misturado!)</h4>
+        <div class="perg">
+          <p>1) Em um zoológico há 3000 plantas coroa-de-cristo. O número 3000 tem...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl8','3 centenas seriam 300. Aqui é dez vezes mais!')">3 centenas</button>
+            <button class="op" onclick="responder(this,true,'bl8','Isso! 3000 = 3 unidades de milhar. 🌺')">3 unidades de milhar</button>
+            <button class="op" onclick="responder(this,false,'bl8','3 dezenas seriam só 30.')">3 dezenas</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>2) O comprimento da jaguatirica é 10 dezenas e 8 unidades de centímetros. Quantos centímetros?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl8','Muito bem! 10 dezenas = 100, mais 8 = 108 cm. 🐆')">108 cm</button>
+            <button class="op" onclick="responder(this,false,'bl8','18 seria 1 dezena e 8 unidades. São DEZ dezenas!')">18 cm</button>
+            <button class="op" onclick="responder(this,false,'bl8','1080 é demais! 10 dezenas valem 100.')">1080 cm</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>3) O jabuti vive cerca de 1 centena e 5 dezenas de anos. Quantos anos são?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl8','105 seria 1 centena e 5 UNIDADES.')">105 anos</button>
+            <button class="op" onclick="responder(this,true,'bl8','Isso! 100 + 50 = 150 anos. Que vida longa! 🐢')">150 anos</button>
+            <button class="op" onclick="responder(this,false,'bl8','15 seria 1 dezena e 5 unidades.')">15 anos</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>4) Jogar um dado comum e sair o número 7 é algo...</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl8','Com certeza? O dado nem TEM o número 7!')">com certeza</button>
+            <button class="op" onclick="responder(this,false,'bl8','Possível é o que PODE acontecer. O 7 não existe no dado!')">possível</button>
+            <button class="op" onclick="responder(this,true,'bl8','Exato! O dado só vai do 1 ao 6 — sair 7 é impossível. 🎲')">impossível</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>5) Com as consoantes B e L e as vogais A e O, quantas sílabas de consoante + vogal podemos formar?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,false,'bl8','Conte: BA, BO, LA, LO. São mais que 2!')">2</button>
+            <button class="op" onclick="responder(this,true,'bl8','Perfeito! BA, BO, LA, LO → 2 × 2 = 4. 🔤')">4</button>
+            <button class="op" onclick="responder(this,false,'bl8','6 seria com 3 vogais. Aqui são 2 consoantes × 2 vogais.')">6</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+        <div class="perg">
+          <p>6) Na pesquisa das histórias, votaram 11 + 8 + 5 + 4 + 2 estudantes. Quantos participaram no total?</p>
+          <div class="ops">
+            <button class="op" onclick="responder(this,true,'bl8','Isso! 11+8=19, +5=24, +4=28, +2=30. Expedição completa! 🏆')">30</button>
+            <button class="op" onclick="responder(this,false,'bl8','Confira a soma: 11 + 8 + 5 + 4 + 2 = 30.')">28</button>
+            <button class="op" onclick="responder(this,false,'bl8','Quase! Refaça com calma: dá 30.')">32</button>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vfCard" id="parabensLG" style="display:none;">
+    <div class="confete">🎉🎊🏆🎊🎉</div>
+    <h2>Você completou a Leitura Guiada!</h2>
+    <p style="margin-top:8px;">Agora vá para a aba <b>⭐ Resumo da Prova</b> para revisar as palavras mágicas!</p>
+  </div>
+</div>
+
+<!-- ============ RESUMO ============ -->
+<div class="painel" id="p-resumo">
+
+  <h2 class="secTit">🗺️ Trilha da prova — o caminho do conteúdo</h2>
+  <div style="background:#fff;border-radius:14px;padding:16px;box-shadow:0 3px 9px #0001;line-height:2;">
+    1️⃣ <b>Centena, dezena, unidade</b> (quadro de ordens C-D-U) →
+    2️⃣ <b>Unidade de milhar</b> (1000 = 10 centenas) →
+    3️⃣ <b>Decompor e compor</b> (1756 = 1000+700+50+6) →
+    4️⃣ <b>Ler e escrever por extenso</b> (cuidado com o zero!) →
+    5️⃣ <b>Antecessor e sucessor</b> (−1 e +1) →
+    6️⃣ <b>Comparar e ordenar</b> (começe pelo milhar) + <b>reta numérica</b> →
+    7️⃣ <b>Tabelas e gráficos</b> (frequência, barras, escala) →
+    8️⃣ <b>Chances e combinações</b> (com certeza / possível / impossível)
+  </div>
+
+  <h2 class="secTit">🔤 Palavras mágicas da prova</h2>
+  <div class="gradePalavras">
+    <div class="cardPalavra"><b>Unidade (U)</b><p>A menor ordem. 1 unidade = 1.</p></div>
+    <div class="cardPalavra"><b>Dezena (D)</b><p>Grupo de 10 unidades. Em 385, o 8 vale 80.</p></div>
+    <div class="cardPalavra"><b>Centena (C)</b><p>Grupo de 100 unidades (= 10 dezenas). Em 385, o 3 vale 300.</p></div>
+    <div class="cardPalavra"><b>Unidade de milhar (UM)</b><p>Grupo de 1000 unidades (= 10 centenas). Em 1164, o 1 vale 1000.</p></div>
+    <div class="cardPalavra"><b>Quadro de ordens</b><p>Tabela com as casas UM | C | D | U para organizar os algarismos.</p></div>
+    <div class="cardPalavra"><b>Ábaco</b><p>Brinquedo de hastes: cada haste é uma ordem, cada argola vale 1.</p></div>
+    <div class="cardPalavra"><b>Decompor</b><p>Separar o número: 1756 = 1000 + 700 + 50 + 6.</p></div>
+    <div class="cardPalavra"><b>Compor</b><p>Juntar as partes: 9000 + 500 + 40 + 6 = 9546.</p></div>
+    <div class="cardPalavra"><b>Por extenso</b><p>Escrever com palavras: 6002 = "seis mil e dois".</p></div>
+    <div class="cardPalavra"><b>Antecessor</b><p>Vizinho da esquerda: 1 a menos. Antecessor de 3000 = 2999.</p></div>
+    <div class="cardPalavra"><b>Sucessor</b><p>Vizinho da direita: 1 a mais. Sucessor de 7999 = 8000.</p></div>
+    <div class="cardPalavra"><b>Reta numérica</b><p>Linha com números em ordem; a seta mostra para onde crescem.</p></div>
+    <div class="cardPalavra"><b>Ordem crescente</b><p>Do menor para o maior: 1134 &lt; 1300 &lt; 2400.</p></div>
+    <div class="cardPalavra"><b>Ordem decrescente</b><p>Do maior para o menor: 2400 &gt; 1300 &gt; 1134.</p></div>
+    <div class="cardPalavra"><b>Tabela de frequência</b><p>Mostra quantas vezes cada resposta apareceu na pesquisa.</p></div>
+    <div class="cardPalavra"><b>Gráfico de barras</b><p>Compara quantidades com barras em pé (verticais) ou deitadas (horizontais).</p></div>
+    <div class="cardPalavra"><b>Escala</b><p>Quanto vale cada quadradinho do gráfico (ex.: de 5 em 5).</p></div>
+    <div class="cardPalavra"><b>Com certeza / possível / impossível</b><p>Sempre acontece / pode acontecer / nunca acontece.</p></div>
+  </div>
+
+  <h2 class="secTit">📌 Dicas de ouro para decorar</h2>
+  <div class="dicas">
+    <h3>Cola mental da Nina e do Caco 🤫</h3>
+    ✅ 1 dezena = <b>10</b> unidades • 1 centena = <b>100</b> unidades • 1 UM = <b>1000</b> unidades.<br>
+    ✅ 10 centenas juntas = <b>1 unidade de milhar</b>.<br>
+    ✅ Sucessor = <b>+1</b> • Antecessor = <b>−1</b>. Cuidado na virada: 7999 → 8000!<br>
+    ✅ Para comparar números, comece pela casa <b>mais alta</b> (milhar) e vá descendo.<br>
+    ✅ Casa com <b>zero</b> não aparece na decomposição nem na leitura: 7097 = 7000 + 90 + 7.<br>
+    ✅ Crescente = do <b>menor</b> para o <b>maior</b>. Decrescente = ao contrário.<br>
+    ✅ Nos gráficos, confira sempre a <b>escala</b>: cada quadradinho pode valer 5, 10, 100...<br>
+    ✅ Votos com tracinhos: agrupe de <b>5 em 5</b> para contar rapidinho.<br>
+    ✅ Frequência = <b>quantas vezes</b> a resposta apareceu. Total = soma de todas as frequências.
+  </div>
+
+  <h2 class="secTit">⚡ Quiz relâmpago (clique para ver a resposta)</h2>
+  <div class="relampago">
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Quantas unidades tem 1 centena?<div class="resp">✔ 100 unidades (ou 10 dezenas)</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ 10 centenas formam o quê?<div class="resp">✔ 1 unidade de milhar (1000)</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Decomponha 1756.<div class="resp">✔ 1000 + 700 + 50 + 6</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ 9000 + 500 + 40 + 6 = ?<div class="resp">✔ 9546</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Como se lê 6002?<div class="resp">✔ Seis mil e dois</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Sucessor de 7999?<div class="resp">✔ 8000</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Antecessor de 3000?<div class="resp">✔ 2999</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Qual é maior: 9489 ou 9842?<div class="resp">✔ 9842 (compare as centenas: 8 &gt; 4)</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Cada quadradinho vale 5. Barra com 10 quadradinhos = ?<div class="resp">✔ 50</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Sair o número 7 num dado comum é...?<div class="resp">✔ Impossível (o dado só vai até 6)</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ Com L e R + A, E, O: quantas sílabas consoante+vogal?<div class="resp">✔ 6 (LA, LE, LO, RA, RE, RO)</div></div>
+    <div class="pergR" onclick="this.classList.toggle('aberta')">❓ No número 2622, quantas dezenas (algarismo)?<div class="resp">✔ 2 dezenas (2622 → casa das dezenas = 2)</div></div>
+  </div>
+
+  <div class="vfCard" style="margin-top:24px;">
+    <h2>🎮 Pronto para treinar?</h2>
+    <p style="margin-top:8px;">Agora é hora do jogo <b>Verdadeiro ou Falso</b>!</p>
+    <button class="btnJogar" onclick="irParaVF()">Quero jogar Verdadeiro ou Falso! 🎲</button>
+  </div>
+</div>
+
+<!-- ============ JOGO V/F ============ -->
+<div class="painel" id="p-vf">
+
+  <div class="placarBox">
+    <span>🎮 Frase <b id="vfNum">1</b>/12</span>
+    <div class="barraFundo"><div class="barraFrente" id="barraVF"></div></div>
+    <span>✅ <b id="vfAcertos">0</b></span>
+    <span>❌ <b id="vfErros">0</b></span>
+  </div>
+
+  <div class="vfCard" id="vfJogo">
+    <div class="vfFrase" id="vfFrase">Clique em "Começar" para jogar!</div>
+    <div class="vfBotoes" id="vfBotoes" style="display:none;">
+      <button class="btnV" onclick="vfResponder(true)">✔ VERDADEIRO</button>
+      <button class="btnF" onclick="vfResponder(false)">✘ FALSO</button>
+    </div>
+    <div class="vfExp" id="vfExp"></div>
+    <button class="btnProx" id="vfBtnProx" style="display:none;" onclick="vfProxima()">Próxima frase ➜</button>
+    <button class="btnJogar" id="vfBtnComecar" onclick="vfComecar()">🎲 Começar o jogo!</button>
+  </div>
+
+  <div class="vfCard telaFinal" id="vfFinal" style="display:none;">
+    <div class="confete" id="vfEmojiFinal">🎉🎊🎉</div>
+    <h2 id="vfTituloFinal"></h2>
+    <div class="notaGrande" id="vfNotaFinal"></div>
+    <p id="vfMsgFinal" style="line-height:1.6;"></p>
+    <div class="estrelas" id="vfEstrelasFinal" style="font-size:1.8em; margin:10px 0;"></div>
+    <button class="btnJogar" onclick="vfComecar()">🔄 Jogar de novo (frases embaralhadas!)</button>
+  </div>
+</div>
+
+<div class="rodape">Feito com 💚 — Expedição dos Números • 3º ano • Unidades 3 e 4</div>
+
+<script>
+/* ===================== ABAS ===================== */
+var abas = document.querySelectorAll('.aba');
+abas.forEach(function(a){
+  a.onclick = function(){
+    abas.forEach(function(x){x.classList.remove('ativa');});
+    a.classList.add('ativa');
+    document.querySelectorAll('.painel').forEach(function(p){p.classList.remove('ativo');});
+    document.getElementById(a.dataset.painel).classList.add('ativo');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+function irParaVF(){
+  abas.forEach(function(x){x.classList.remove('ativa');});
+  document.querySelector('[data-painel="p-vf"]').classList.add('ativa');
+  document.querySelectorAll('.painel').forEach(function(p){p.classList.remove('ativo');});
+  document.getElementById('p-vf').classList.add('ativo');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===================== LEITURA GUIADA ===================== */
+var TOTAL_BLOCOS = 8;
+var progresso = {};   // bloco -> { acertosUnicos: Set-like, completo: bool }
+var necessarios = {bl1:3, bl2:3, bl3:3, bl4:3, bl5:3, bl6:3, bl7:3, bl8:6};
+
+function abrirBloco(id){
+  document.getElementById(id).classList.toggle('aberto');
+}
+
+function responder(btn, certa, bloco, msg){
+  var perg = btn.closest('.perg');
+  var fb = perg.querySelector('.feedback');
+  if(certa){
+    if(perg.dataset.ok==='1'){return;}
+    perg.dataset.ok='1';
+    btn.classList.add('certa');
+    perg.querySelectorAll('.op').forEach(function(o){o.disabled=true;});
+    fb.className='feedback show ok';
+    fb.innerHTML='🎉 '+msg;
+    registrarAcerto(bloco);
+  } else {
+    btn.classList.add('errada');
+    btn.disabled=true;
+    fb.className='feedback show nok';
+    fb.innerHTML='🤔 '+msg+' Tente outra alternativa!';
+  }
+}
+
+function registrarAcerto(bloco){
+  if(!progresso[bloco]){progresso[bloco]={n:0, completo:false};}
+  progresso[bloco].n++;
+  if(!progresso[bloco].completo && progresso[bloco].n>=necessarios[bloco]){
+    progresso[bloco].completo=true;
+    atualizarPlacar();
+  }
+}
+
+function atualizarPlacar(){
+  var completos=0;
+  for(var k in progresso){ if(progresso[k].completo){completos++;} }
+  var pct=Math.round(100*completos/TOTAL_BLOCOS);
+  document.getElementById('barraLG').style.width=pct+'%';
+  document.getElementById('pctLG').textContent=pct+'%';
+  var estrelas='';
+  for(var i=0;i<TOTAL_BLOCOS;i++){ estrelas += (i<completos)?'⭐':'☆'; }
+  document.getElementById('estrelasLG').textContent=estrelas;
+  if(completos===TOTAL_BLOCOS){
+    document.getElementById('parabensLG').style.display='block';
+  }
+}
+
+/* ===================== JOGO V/F ===================== */
+var FRASES = [
+ {f:'1 unidade de milhar é o mesmo que 10 centenas.', v:true,
+  e:'Verdadeiro! 10 × 100 = 1000 = 1 unidade de milhar.'},
+ {f:'O sucessor de 7999 é 8000.', v:true,
+  e:'Verdadeiro! 7999 + 1 = 8000 — todas as casas viram de uma vez.'},
+ {f:'O antecessor de 3000 é 2990.', v:false,
+  e:'Falso! O antecessor é apenas 1 a menos: 3000 − 1 = 2999.'},
+ {f:'O número 1090 se lê "mil e nove".', v:false,
+  e:'Falso! O 9 está na casa das DEZENAS: 1090 = "mil e noventa".'},
+ {f:'9489 é maior que 9842.', v:false,
+  e:'Falso! Milhares empatam (9), mas nas centenas 4 < 8 → 9489 < 9842.'},
+ {f:'O número 2400 tem 2 unidades de milhar e 4 centenas.', v:true,
+  e:'Verdadeiro! 2400 = 2000 + 400.'},
+ {f:'1756 = 1000 + 700 + 50 + 6.', v:true,
+  e:'Verdadeiro! Essa é a decomposição certinha: 1 UM + 7 C + 5 D + 6 U.'},
+ {f:'Na reta numérica, a setinha mostra para que lado os números crescem.', v:true,
+  e:'Verdadeiro! Seguindo a seta, cada número é maior que o anterior.'},
+ {f:'O número 409 tem 0 dezenas.', v:true,
+  e:'Verdadeiro! 409 = 4 centenas, 0 dezenas e 9 unidades.'},
+ {f:'100 dezenas formam 1 centena.', v:false,
+  e:'Falso! 10 dezenas formam 1 centena. 100 dezenas formam 1 unidade de milhar!'},
+ {f:'"Seis mil e dois" se escreve 6002.', v:true,
+  e:'Verdadeiro! As casas das centenas e dezenas ficam com zero: 6002.'},
+ {f:'Na tabela de frequência, a frequência mostra quantas vezes cada resposta apareceu.', v:true,
+  e:'Verdadeiro! Frequência = quantidade de votos ou respostas de cada item.'},
+ {f:'No gráfico de barras horizontais, a barra mais comprida mostra o menor valor.', v:false,
+  e:'Falso! A barra mais comprida mostra o MAIOR valor.'},
+ {f:'Se cada quadradinho vale 5, uma barra com 4 quadradinhos vale 20.', v:true,
+  e:'Verdadeiro! 4 × 5 = 20. Sempre confira a escala do gráfico!'},
+ {f:'Jogar um dado comum e sair o número 7 é possível.', v:false,
+  e:'Falso! O dado só tem os números de 1 a 6 — sair 7 é IMPOSSÍVEL.'},
+ {f:'"Depois do sábado vem o domingo" é algo que acontece com certeza.', v:true,
+  e:'Verdadeiro! A ordem dos dias da semana nunca muda.'},
+ {f:'Com as letras L, R (consoantes) e A (vogal), podemos formar as sílabas LA e RA.', v:true,
+  e:'Verdadeiro! Cada consoante combina com a vogal: LA e RA.'},
+ {f:'O antecessor de um número é sempre 1 a mais que ele.', v:false,
+  e:'Falso! O antecessor é 1 a MENOS. Quem é 1 a mais é o sucessor.'},
+ {f:'5640 é menor que 7805.', v:true,
+  e:'Verdadeiro! Compare os milhares: 5 < 7.'},
+ {f:'Marcar votos com tracinhos agrupados de 5 em 5 facilita a contagem.', v:true,
+  e:'Verdadeiro! Grupos de 5 são rápidos de contar: 5, 10, 15...'},
+ {f:'O número 3145 por extenso é "três mil, cento e quarenta e cinco".', v:true,
+  e:'Verdadeiro! 3000 + 100 + 40 + 5.'},
+ {f:'O número 2622 tem 6 dezenas.', v:false,
+  e:'Falso! Em 2622, a casa das dezenas tem o algarismo 2 (o 6 está nas centenas).'}
+];
+
+var vfOrdem=[], vfIdx=0, vfAc=0, vfEr=0, vfRespondida=false;
+var VF_POR_RODADA = 12;
+
+function embaralhar(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+function vfComecar(){
+  vfOrdem = embaralhar(FRASES).slice(0,VF_POR_RODADA);
+  vfIdx=0; vfAc=0; vfEr=0;
+  document.getElementById('vfAcertos').textContent='0';
+  document.getElementById('vfErros').textContent='0';
+  document.getElementById('vfFinal').style.display='none';
+  document.getElementById('vfJogo').style.display='block';
+  document.getElementById('vfBtnComecar').style.display='none';
+  document.getElementById('vfBotoes').style.display='flex';
+  vfMostrar();
+}
+
+function vfMostrar(){
+  vfRespondida=false;
+  document.getElementById('vfNum').textContent=vfIdx+1;
+  document.getElementById('barraVF').style.width=Math.round(100*vfIdx/VF_POR_RODADA)+'%';
+  document.getElementById('vfFrase').textContent='💬 '+vfOrdem[vfIdx].f;
+  var ex=document.getElementById('vfExp');
+  ex.className='vfExp'; ex.textContent='';
+  document.getElementById('vfBtnProx').style.display='none';
+  document.getElementById('vfBotoes').style.display='flex';
+}
+
+function vfResponder(resposta){
+  if(vfRespondida){return;}
+  vfRespondida=true;
+  var q=vfOrdem[vfIdx];
+  var ex=document.getElementById('vfExp');
+  if(resposta===q.v){
+    vfAc++;
+    ex.className='vfExp ok';
+    ex.innerHTML='🎉 <b>Acertou!</b> '+q.e;
+  } else {
+    vfEr++;
+    ex.className='vfExp nok';
+    ex.innerHTML='❌ <b>Ops!</b> '+q.e;
+  }
+  document.getElementById('vfAcertos').textContent=vfAc;
+  document.getElementById('vfErros').textContent=vfEr;
+  document.getElementById('vfBotoes').style.display='none';
+  var btn=document.getElementById('vfBtnProx');
+  btn.style.display='inline-block';
+  btn.textContent = (vfIdx===VF_POR_RODADA-1) ? 'Ver meu placar 🏁' : 'Próxima frase ➜';
+}
+
+function vfProxima(){
+  vfIdx++;
+  if(vfIdx<VF_POR_RODADA){ vfMostrar(); }
+  else { vfFinalizar(); }
+}
+
+function vfFinalizar(){
+  document.getElementById('vfJogo').style.display='none';
+  document.getElementById('barraVF').style.width='100%';
+  var pct=Math.round(100*vfAc/VF_POR_RODADA);
+  var f=document.getElementById('vfFinal');
+  f.style.display='block';
+  document.getElementById('vfNotaFinal').textContent=vfAc+'/'+VF_POR_RODADA+' ('+pct+'%)';
+  var nEstrelas = pct>=90?5 : pct>=75?4 : pct>=60?3 : pct>=40?2 : 1;
+  var s=''; for(var i=0;i<5;i++){ s += (i<nEstrelas)?'⭐':'☆'; }
+  document.getElementById('vfEstrelasFinal').textContent=s;
+  document.getElementById('vfEmojiFinal').textContent = pct>=80?'🏆🎉🏆':pct>=60?'🌟💪🌟':'📚💪📚';
+  document.getElementById('vfTituloFinal').textContent =
+    pct>=80?'Uau! Você é fera nos números!':
+    pct>=60?'Muito bem! Quase lá!':
+    'Bom treino! Vamos revisar e jogar de novo?';
+  document.getElementById('vfMsgFinal').textContent =
+    pct>=80?'A prova de quarta vai ser tranquila. Jogue mais uma rodada para ficar afiadíssimo!':
+    pct>=60?'Releia as explicações das frases que errou e jogue outra rodada!':
+    'Dê mais uma olhada na Leitura Guiada e no Resumo, depois tente de novo. Você consegue!';
+}
+</script>
+</body>
+</html>

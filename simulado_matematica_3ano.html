@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado — Matemática 3º Ano 📝</title>
+<style>
+  :root{--azul:#1e6fd9; --verde:#2eaf6b; --escuro:#2b3a55; --amarelo:#f7c948;}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Verdana, Arial, sans-serif;
+    background:linear-gradient(160deg,#e3f6e8,#e8f2ff); min-height:100vh; color:var(--escuro);
+  }
+  .topo{
+    background:linear-gradient(90deg,#136a3b,#1c8a4e); color:#fff; text-align:center;
+    padding:18px 12px; border-bottom:6px solid var(--amarelo);
+  }
+  .topo h1{font-size:1.4em;}
+  .topo p{opacity:.92; margin-top:4px; font-size:.95em;}
+  .caixa{max-width:760px; margin:16px auto 60px; padding:0 12px;}
+  .placar{
+    background:#fff; border-radius:14px; padding:12px 16px; box-shadow:0 3px 10px #0002;
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap; position:sticky; top:8px; z-index:10;
+  }
+  .barraFundo{flex:1; min-width:160px; height:18px; background:#e8edf5; border-radius:10px; overflow:hidden;}
+  .barraFrente{height:100%; width:0%; background:linear-gradient(90deg,var(--verde),var(--amarelo)); transition:.5s;}
+  .cartao{
+    background:#fff; border-radius:18px; padding:24px; margin-top:16px; box-shadow:0 4px 14px #0002;
+  }
+  .numQ{color:#1c8a4e; font-weight:bold; margin-bottom:6px;}
+  .enunciado{font-size:1.13em; line-height:1.65; margin-bottom:16px;}
+  .ops{display:flex; flex-direction:column; gap:10px;}
+  .op{
+    text-align:left; border:2px solid #dbe3ef; background:#fff; border-radius:12px;
+    padding:12px 14px; font-size:1.03em; cursor:pointer; transition:.15s;
+  }
+  .op:hover{border-color:var(--azul); background:#f0f6ff; transform:translateX(3px);}
+  .op.certa{background:#d9f5e5; border-color:var(--verde);}
+  .op.errada{background:#ffe1e1; border-color:#e05555;}
+  .op:disabled{cursor:default;}
+  .aviso{margin-top:12px; padding:10px 12px; border-radius:10px; display:none; line-height:1.5;}
+  .aviso.ok{display:block; background:#d9f5e5; color:#19713f;}
+  .aviso.nok{display:block; background:#ffe9e9; color:#a33;}
+  .btn{
+    margin-top:16px; border:none; border-radius:24px; padding:13px 30px; font-size:1.05em;
+    font-weight:bold; cursor:pointer; background:#1c8a4e; color:#fff;
+  }
+  .btn:hover{transform:scale(1.04);}
+  .final{text-align:center; padding:26px 14px;}
+  .final h2{font-size:1.6em; margin-bottom:8px;}
+  .notona{font-size:3em; margin:12px 0; font-weight:bold;}
+  .codigo{
+    margin:16px auto; background:#fff8e1; border:3px dashed var(--amarelo); border-radius:14px;
+    padding:14px 18px; font-size:1.25em; font-weight:bold; letter-spacing:2px; max-width:320px;
+  }
+  .obs{color:#7a8499; font-size:.92em; margin-top:10px; line-height:1.5;}
+</style>
+</head>
+<body>
+
+<div class="topo">
+  <h1>📝 Simulado — Expedição dos Números</h1>
+  <p>3º ano • 25 questões • Leia com atenção e marque a única alternativa correta!</p>
+</div>
+
+<div class="caixa">
+  <div class="placar">
+    <span>📊 Questão <b id="numAtual">1</b>/25</span>
+    <div class="barraFundo"><div class="barraFrente" id="barra"></div></div>
+    <span>✅ <b id="acertos">0</b></span>
+    <span>❌ <b id="erros">0</b></span>
+  </div>
+
+  <div class="cartao" id="cartaoQ">
+    <div class="numQ" id="rotuloQ"></div>
+    <div class="enunciado" id="enunQ"></div>
+    <div class="ops" id="opsQ"></div>
+    <div class="aviso" id="avisoQ"></div>
+    <button class="btn" id="btnProx" style="display:none;" onclick="proxima()">Próxima questão ➜</button>
+  </div>
+
+  <div class="cartao final" id="telaFinal" style="display:none;">
+    <div style="font-size:2.2em;" id="emojiFinal">🎉</div>
+    <h2 id="tituloFinal"></h2>
+    <div class="notona" id="notaFinal"></div>
+    <p id="msgFinal" style="line-height:1.6;"></p>
+    <div class="codigo" id="codigoMagico"></div>
+    <p class="obs">🔑 Anote este <b>código mágico</b>! Ele desbloqueia o <b>Gabarito Comentado</b> para conferir
+    as explicações de cada questão junto com um adulto.</p>
+    <button class="btn" onclick="reiniciar()">🔄 Refazer o simulado</button>
+  </div>
+</div>
+
+<script>
+var QS = [
+ {e:'No Parque das Aves vivem <b>268 araras</b>. No número 268, o algarismo que está na casa das <b>dezenas</b> é...',
+  ops:['2','6','8','26'], c:1,
+  exp:'268 → 2 centenas, 6 dezenas, 8 unidades.'},
+ {e:'Um número tem <b>5 centenas, 0 dezenas e 3 unidades</b>. Que número é esse?',
+  ops:['53','503','530','5003'], c:1,
+  exp:'500 + 0 + 3 = 503. O zero segura a casa das dezenas.'},
+ {e:'Uma <b>centena</b> equivale a...',
+  ops:['10 unidades','100 unidades','1000 unidades','10 centenas'], c:1,
+  exp:'1 centena = 10 dezenas = 100 unidades.'},
+ {e:'Juntando <b>10 centenas</b>, formamos...',
+  ops:['1 dezena','1 centena','1 unidade de milhar','10 unidades de milhar'], c:2,
+  exp:'10 × 100 = 1000 = 1 unidade de milhar.'},
+ {e:'No ábaco, Caco colocou <b>1 argola na haste UM, 3 na C, nenhuma na D e 9 na U</b>. Qual número ele representou?',
+  ops:['139','1039','1309','1390'], c:2,
+  exp:'1000 + 300 + 0 + 9 = 1309.'},
+ {e:'No número <b>4271</b>, o algarismo 4 vale...',
+  ops:['4','40','400','4000'], c:3,
+  exp:'O 4 está na casa da unidade de milhar: vale 4000.'},
+ {e:'Qual número é formado por <b>2000 + 600 + 20 + 2</b>?',
+  ops:['2622','2662','2226','26202'], c:0,
+  exp:'2 UM + 6 C + 2 D + 2 U = 2622.'},
+ {e:'A decomposição correta de <b>7097</b> é...',
+  ops:['7000 + 900 + 7','7000 + 90 + 7','700 + 90 + 7','7000 + 900 + 70'], c:1,
+  exp:'7097 tem 0 centenas: 7000 + 90 + 7. A casa vazia não aparece!'},
+ {e:'Em um instituto de preservação vivem <b>1305 peixes</b>. Como se escreve esse número por extenso?',
+  ops:['mil e trinta e cinco','mil trezentos e cinquenta','mil trezentos e cinco','treze mil e cinco'], c:2,
+  exp:'1305 = 1000 + 300 + 5 → mil trezentos e cinco.'},
+ {e:'O número <b>"quatro mil e quarenta"</b> escrito em algarismos é...',
+  ops:['4004','4040','4400','440'], c:1,
+  exp:'Quatro mil (4000) e quarenta (40) → 4040.'},
+ {e:'O abrigo de animais recebeu <b>2850 reais</b> de doação. Esse número tem...',
+  ops:['2 unidades de milhar, 8 centenas e 5 dezenas','2 unidades de milhar, 8 dezenas e 5 unidades','2 centenas, 8 dezenas e 5 unidades','28 unidades de milhar e 50 centenas'], c:0,
+  exp:'2850 = 2000 + 800 + 50 → 2 UM, 8 C, 5 D (e 0 U).'},
+ {e:'Qual é o <b>sucessor</b> de 4099?',
+  ops:['4098','4100','4199','5000'], c:1,
+  exp:'4099 + 1 = 4100. O 99 vira 00 e a centena sobe!'},
+ {e:'Qual é o <b>antecessor</b> de 8000?',
+  ops:['8001','7990','7999','7099'], c:2,
+  exp:'8000 − 1 = 7999.'},
+ {e:'No banco, Adriano pegou a senha <b>730</b>. Camilo pegou o <b>antecessor</b> e Rogério pegou o <b>sucessor do sucessor</b> da senha de Adriano. A senha de Rogério é...',
+  ops:['729','731','732','733'], c:2,
+  exp:'Sucessor de 730 = 731; sucessor de 731 = 732.'},
+ {e:'Complete a sequência da reta numérica: <b>5996, 5997, 5998, ____, 6000</b>.',
+  ops:['5999','5990','6001','5899'], c:0,
+  exp:'Entre 5998 e 6000 mora o 5999.'},
+ {e:'Coloque em <b>ordem crescente</b>: 1134, 1099 e 1143.',
+  ops:['1134 &lt; 1099 &lt; 1143','1099 &lt; 1134 &lt; 1143','1143 &lt; 1134 &lt; 1099','1099 &lt; 1143 &lt; 1134'], c:1,
+  exp:'1099 tem 0 centenas (depois do milhar), então é o menor. Depois 1134 < 1143 (dezenas: 3 < 4).'},
+ {e:'Três zoológicos contaram seus animais: <b>A tem 2130, B tem 2095 e C tem 2310</b>. Qual tem MAIS animais?',
+  ops:['Zoológico A','Zoológico B','Zoológico C','Todos têm a mesma quantidade'], c:2,
+  exp:'Milhares empatam (2). Nas centenas: 3 > 1 > 0 → 2310 é o maior.'},
+ {e:'Uma família consumiu <b>7805 litros</b> de água em março e <b>5640 litros</b> em abril. Qual afirmação é verdadeira?',
+  ops:['A família gastou mais água em abril','A família economizou água em abril','O consumo foi igual nos dois meses','5640 é maior que 7805'], c:1,
+  exp:'5640 < 7805 → em abril o consumo caiu: a família economizou.'},
+ {e:'Na Caatinga vivem: <b>aves 610, peixes 240, mamíferos 148, répteis 107 e anfíbios 49</b> espécies. Qual grupo tem MAIS espécies?',
+  ops:['peixes','aves','mamíferos','répteis'], c:1,
+  exp:'610 é o maior número da tabela → aves.'},
+ {e:'Ainda na Caatinga (aves 610, peixes 240, mamíferos 148, répteis 107, anfíbios 49): qual grupo tem MENOS espécies?',
+  ops:['anfíbios','répteis','mamíferos','peixes'], c:0,
+  exp:'49 é o menor número da tabela → anfíbios.'},
+ {e:'O gráfico mostra os estudantes com animais de estimação: <b>turma A = 20, turma B = 10, turma C = 25, turma D = 15</b>. Quantos estudantes a turma C tem A MAIS que a turma B?',
+  ops:['5','10','15','35'], c:2,
+  exp:'25 − 10 = 15.'},
+ {e:'No ditado da palavra <b>"beleza"</b>, 12 estudantes escreveram com Z (forma correta) e 8 escreveram com S. Quantos estudantes ERRARAM a escrita?',
+  ops:['12','8','20','4'], c:1,
+  exp:'A forma certa é com Z. Os 8 que usaram S erraram.'},
+ {e:'Numa votação, Lia marcou os votos em <b>grupos de 5 tracinhos</b>. Ela formou 3 grupos completos e mais 2 tracinhos soltos. Quantos votos ela contou?',
+  ops:['15','17','32','5'], c:1,
+  exp:'3 × 5 = 15, mais 2 = 17 votos.'},
+ {e:'Num gráfico de barras, cada quadradinho pintado vale <b>5 gibis</b>. A barra da Mafalda tem <b>10 quadradinhos</b>. Quantos gibis são?',
+  ops:['10','15','50','100'], c:2,
+  exp:'10 × 5 = 50 gibis. Sempre confira a escala!'},
+ {e:'Com os cartões <b>B e L</b> (consoantes) e <b>A e O</b> (vogais), quantas sílabas diferentes de <b>consoante + vogal</b> (como BA) podemos formar?',
+  ops:['2','4','6','8'], c:1,
+  exp:'BA, BO, LA, LO → 2 consoantes × 2 vogais = 4 sílabas.'}
+];
+
+var idx=0, acertos=0, erros=0, respondida=false;
+
+function montar(){
+  respondida=false;
+  var q = QS[idx];
+  document.getElementById('rotuloQ').textContent = 'Questão '+(idx+1);
+  document.getElementById('enunQ').innerHTML = q.e;
+  document.getElementById('numAtual').textContent = idx+1;
+  document.getElementById('barra').style.width = Math.round(100*idx/QS.length)+'%';
+  var box = document.getElementById('opsQ');
+  box.innerHTML='';
+  var letras=['a)','b)','c)','d)'];
+  q.ops.forEach(function(texto,i){
+    var b=document.createElement('button');
+    b.className='op';
+    b.innerHTML='<b>'+letras[i]+'</b> '+texto;
+    b.onclick=function(){marcar(i,b);};
+    box.appendChild(b);
+  });
+  var av=document.getElementById('avisoQ');
+  av.className='aviso'; av.textContent='';
+  document.getElementById('btnProx').style.display='none';
+}
+
+function marcar(i,btn){
+  if(respondida){return;}
+  respondida=true;
+  var q=QS[idx];
+  var todas=document.querySelectorAll('#opsQ .op');
+  todas.forEach(function(o){o.disabled=true;});
+  var av=document.getElementById('avisoQ');
+  if(i===q.c){
+    acertos++;
+    btn.classList.add('certa');
+    av.className='aviso ok';
+    av.innerHTML='🎉 <b>Resposta correta!</b>';
+  } else {
+    erros++;
+    btn.classList.add('errada');
+    todas[q.c].classList.add('certa');
+    av.className='aviso nok';
+    av.innerHTML='❌ <b>Não foi dessa vez.</b> A explicação completa está no Gabarito Comentado.';
+  }
+  document.getElementById('acertos').textContent=acertos;
+  document.getElementById('erros').textContent=erros;
+  document.getElementById('btnProx').style.display='inline-block';
+  if(idx===QS.length-1){
+    document.getElementById('btnProx').textContent='Ver meu resultado 🏁';
+  }
+}
+
+function proxima(){
+  idx++;
+  if(idx<QS.length){ montar(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else { finalizar(); }
+}
+
+function gerarCodigo(){
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var suf='';
+  for(var i=0;i<2;i++){ suf+=chars[Math.floor(Math.random()*chars.length)]; }
+  return 'SIM-'+acertos+'-'+suf;
+}
+
+function finalizar(){
+  document.getElementById('cartaoQ').style.display='none';
+  document.getElementById('barra').style.width='100%';
+  var pct=Math.round(100*acertos/QS.length);
+  var t=document.getElementById('telaFinal');
+  t.style.display='block';
+  document.getElementById('notaFinal').textContent=acertos+'/25 ('+pct+'%)';
+  document.getElementById('emojiFinal').textContent = pct>=80?'🏆🎉🏆':pct>=60?'🌟💪🌟':'📚💪📚';
+  document.getElementById('tituloFinal').textContent =
+    pct>=80?'Espetacular! Você está prontíssimo para a prova!':
+    pct>=60?'Muito bem! Só falta um empurrãozinho!':
+    'Bom treino! Revise o material e tente de novo!';
+  document.getElementById('msgFinal').textContent =
+    pct>=80?'Continue assim e a prova de quarta vai ser moleza!':
+    pct>=60?'Revise as questões erradas no gabarito comentado e refaça o simulado.':
+    'Releia a Leitura Guiada e o Resumo, depois refaça o simulado. Você consegue!';
+  var cod=gerarCodigo();
+  document.getElementById('codigoMagico').textContent='🔑 '+cod;
+  try{
+    localStorage.setItem('simuladoMat3Feito','1');
+    localStorage.setItem('simuladoMat3Nota',String(acertos));
+  }catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function reiniciar(){
+  idx=0; acertos=0; erros=0;
+  document.getElementById('acertos').textContent='0';
+  document.getElementById('erros').textContent='0';
+  document.getElementById('telaFinal').style.display='none';
+  document.getElementById('cartaoQ').style.display='block';
+  document.getElementById('btnProx').textContent='Próxima questão ➜';
+  montar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+montar();
+</script>
+</body>
+</html>
